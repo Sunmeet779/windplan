@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WINDPLAN – Wind Energy Project Planning & Controls Portfolio</title>
+<meta name="description" content="Independent portfolio case study: planning, CPM scheduling, baseline control and KPI reporting for a simulated 100 MW onshore wind farm.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1f3a'/%3E%3Cpath d='M16 16 L16 5 M16 16 L25.5 21.5 M16 16 L6.5 21.5' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="app">
+  <!-- ============================================================ SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-name">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#257de0"/><path d="M16 16 L16 5 M16 16 L25.5 21.5 M16 16 L6.5 21.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M16 16 L16 29" stroke="#fff" stroke-width="1.6"/></svg>
+        WINDPLAN
+      </div>
+      <div class="brand-sub">Project Planning | Scheduling | Project Controls</div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-label">Project WF-100</div>
+      <a href="#overview" data-page="overview"><span class="n">1</span>Project Overview</a>
+      <a href="#schedule" data-page="schedule"><span class="n">2</span>WBS &amp; Project Schedule</a>
+      <a href="#cpm" data-page="cpm"><span class="n">3</span>Critical Path Analysis</a>
+      <a href="#progress" data-page="progress"><span class="n">4</span>Baseline &amp; Progress Control</a>
+      <a href="#kpi" data-page="kpi"><span class="n">5</span>KPI &amp; Project Reporting</a>
+      <div class="nav-label">Controls &amp; reference</div>
+      <a href="#risk" data-page="risk"><span class="n">R</span>Schedule Risk Register</a>
+      <a href="#p6" data-page="p6"><span class="n">P6</span>P6 Mapping &amp; Data Dictionary</a>
+      <a href="#about" data-page="about"><span class="n">i</span>About / Competencies</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="btn btn-present" id="btnPresent" type="button">▶ Interview Presentation Mode</button>
+      Independent portfolio case study.<br>Simulated data – not a real project.
+    </div>
+  </aside>
+
+  <!-- ============================================================ MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn sm menu-btn" id="menuBtn" type="button" aria-label="Open navigation">☰ Menu</button>
+      <div class="crumbs">WF-100 › <b id="crumbPage">Project Overview</b></div>
+      <div class="spacer"></div>
+      <div class="status-strip" id="statusStrip"></div>
+    </header>
+
+    <main class="content">
+
+      <!-- ====================================================== 1. OVERVIEW -->
+      <section class="page" id="page-overview">
+        <div class="page-head">
+          <div>
+            <div class="kicker">1 · Executive dashboard</div>
+            <h1 id="ovTitle">100 MW Wind Farm Construction Project</h1>
+            <p id="ovSub"></p>
+          </div>
+          <div class="btn-row no-print"><a class="btn" href="#cpm">View critical path →</a></div>
+        </div>
+        <div class="disclaimer"><b>Independent portfolio case study.</b> WF-100 is a simulated project created to demonstrate planning and project-controls methods. It is not a Nordex project or any real project; all dates, durations, budgets and progress values are illustrative assumptions. Schedule calculations are performed by this website's own CPM engine (they are not Primavera P6 outputs).</div>
+
+        <div class="grid g-6" id="ovKpis"></div>
+
+        <div class="card mt">
+          <div class="card-head"><div><h2>Project lifecycle</h2><div class="sub">Phase windows derived from the baseline schedule (activity code “Lifecycle Phase”); % complete is budget-weighted actual progress at the data date.</div></div></div>
+          <div class="lifecycle" id="ovLifecycle"></div>
+        </div>
+
+        <div class="grid g-2 mt">
+          <div class="card">
+            <h2>Project objectives</h2>
+            <ul class="list mt">
+              <li>Deliver 20 × 5 MW-class wind turbines (100 MW) to Take-Over within the approved 12-month baseline window.</li>
+              <li>Maintain an integrated, logic-driven schedule that links engineering, procurement, civil, installation, electrical and commissioning work.</li>
+              <li>Protect the critical path (foundations → erection → electrical → commissioning) and secure the grid energisation date.</li>
+              <li>Provide transparent weekly/monthly progress reporting with baseline variance, SPI and corrective actions.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h2>Project scope</h2>
+            <ul class="list mt">
+              <li><b>In scope:</b> tender-to-execution handover, foundation and BoP design, WTG supply and transport, access roads and crane hardstands, 20 WTG foundations, erection, MV collector system, 110 kV substation, grid connection, commissioning and handover.</li>
+              <li><b>Out of scope:</b> permitting (assumed granted before NTP), long-term service phase, repowering.</li>
+              <li><b>Key deliverables:</b> approved foundation design, 20 completed foundations, 20 erected WTGs, energised substation, commissioning &amp; reliability-run records, as-built documentation, Take-Over Certificate.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid mt">
+          <div class="card">
+            <div class="card-head"><div><h2>Project timeline</h2><div class="sub">Baseline (grey) vs current schedule (blue) by lifecycle phase, with data date</div></div></div>
+            <div class="chart-scroll" id="ovTimeline"></div>
+          </div>
+          <div class="card flush">
+            <div class="card-head"><div><h2>Major milestones</h2><div class="sub">Baseline date vs actual (A) / forecast (F) date</div></div></div>
+            <div class="table-wrap" id="ovMilestones"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== 2. WBS & SCHEDULE -->
+      <section class="page" id="page-schedule">
+        <div class="page-head">
+          <div>
+            <div class="kicker">2 · Work Breakdown Structure &amp; integrated schedule</div>
+            <h1>WBS &amp; Project Schedule</h1>
+            <p>Seven level-1 WBS elements decompose into level-2 work packages and logic-linked activities. Planned dates shown are the approved baseline (calculated by the CPM engine on the WF-100 site calendar).</p>
+          </div>
+          <div class="btn-row no-print">
+            <button class="btn" data-export="activities" type="button">⇩ Activity schedule CSV</button>
+            <button class="btn" data-export="wbs" type="button">⇩ WBS CSV</button>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns: minmax(280px, 380px) 1fr;" id="schedGrid">
+          <div class="card">
+            <div class="card-head"><div><h2>WBS tree</h2><div class="sub">Click a node to expand / collapse</div></div>
+              <div class="btn-row"><button class="btn sm" id="treeExpand" type="button">Expand all</button><button class="btn sm" id="treeCollapse" type="button">Collapse</button></div></div>
+            <div class="tree" id="wbsTree"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Gantt chart – baseline schedule</h2><div class="sub">Bars = planned dates · red = critical (TF ≤ 0) · ◆ milestones · lines = relationships</div></div></div>
+            <div class="filters" id="ganttFilters"></div>
+            <div class="legend" style="margin-bottom:8px">
+              <span><i class="sw" style="background:var(--c-current)"></i>Non-critical activity</span>
+              <span><i class="sw" style="background:var(--c-critical)"></i>Critical activity</span>
+              <span><i class="sw dia" style="background:var(--navy-900)"></i>Milestone</span>
+              <span><i class="sw line" style="background:#7a879c"></i>Relationship</span>
+            </div>
+            <div class="chart-scroll tall" id="gantt"></div>
+          </div>
+        </div>
+
+        <div class="card flush mt">
+          <div class="card-head"><div><h2>Activity schedule</h2><div class="sub">P6-style activity table · Status reflects the progress update at the data date</div></div></div>
+          <div class="table-wrap" id="actTable"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================== 3. CPM -->
+      <section class="page" id="page-cpm">
+        <div class="page-head">
+          <div>
+            <div class="kicker">3 · Critical Path Method</div>
+            <h1>Critical Path Analysis</h1>
+            <p>Forward and backward pass calculated live from the activity network (durations, FS/SS/FF relationships and lags) on the baseline plan. No result on this page is typed in by hand.</p>
+          </div>
+        </div>
+
+        <div class="grid g-4" id="cpmKpis"></div>
+
+        <div class="card mt">
+          <div class="card-head"><div><h2>Calculation rules</h2><div class="sub">Working-day indices, day 0 = NTP 2 Mar 2026 (start of day)</div></div></div>
+          <div class="grid g-3">
+            <div class="formula">Forward pass<br>EF = ES + Duration<br>ES = max(predecessor constraints)</div>
+            <div class="formula">Backward pass<br>LS = LF − Duration<br>LF = min(successor constraints)</div>
+            <div class="formula">Float<br>Total Float = LS − ES<br>Free Float = min(succ. ES − lag) − EF</div>
+          </div>
+          <p class="small muted mt">Relationship constraints: FS → S.ES ≥ P.EF + lag · SS → S.ES ≥ P.ES + lag · FF → S.EF ≥ P.EF + lag · SF → S.EF ≥ P.ES + lag. Free Float uses the same rule per relationship type. EF is exclusive (start of the next working day), so the displayed finish date is the working day before EF. Critical = Total Float ≤ 0.</p>
+        </div>
+
+        <div class="card mt">
+          <div class="card-head">
+            <div><h2>Critical path network diagram</h2><div class="sub">Activity-on-node, columns = logical sequence. Node: ES | Dur | EF / LS | TF | LF (working-day index)</div></div>
+            <div class="btn-row no-print">
+              <label class="check"><input type="checkbox" id="netCritOnly"> Critical path only</label>
+            </div>
+          </div>
+          <div class="legend" style="margin-bottom:8px">
+            <span><i class="sw" style="background:var(--c-critical)"></i>Critical node / driving link</span>
+            <span><i class="sw" style="background:#fff;border:1px solid #8fa3bf"></i>Non-critical node</span>
+            <span><i class="sw line" style="background:#b4bfcf"></i>Relationship (label shows type + lag when not FS 0)</span>
+          </div>
+          <div class="chart-scroll" id="network"></div>
+        </div>
+
+        <div class="card mt" id="simCard">
+          <div class="card-head"><div><h2>Delay simulation (what-if)</h2><div class="sub">Extend one activity, re-run the forward/backward pass (equivalent to P6 “Schedule / F9”) and compare against the baseline network.</div></div></div>
+          <div class="sim-panel">
+            <div>
+              <label class="small muted">Activity</label>
+              <select id="simAct" style="width:100%;margin:4px 0 12px"></select>
+              <label class="small muted">Increase original duration by</label>
+              <div class="seg" id="simDelta" style="margin:4px 0 12px;display:flex">
+                <button data-d="5" type="button" class="on">+5 wd</button><button data-d="10" type="button">+10 wd</button><button data-d="15" type="button">+15 wd</button>
+              </div>
+              <div class="btn-row"><button class="btn primary" id="simRun" type="button">Schedule (F9)</button><button class="btn" id="simReset" type="button">Reset</button></div>
+              <div id="simSelInfo" class="small muted mt"></div>
+            </div>
+            <div class="sim-result" id="simResult"><div class="muted">Select an activity and press <b>Schedule (F9)</b>.</div></div>
+          </div>
+        </div>
+
+        <div class="grid g-2 mt">
+          <div class="card flush">
+            <div class="card-head"><div><h2>Critical activities</h2><div class="sub">Total Float ≤ 0 – driving the project finish</div></div></div>
+            <div class="table-wrap" id="critList"></div>
+          </div>
+          <div class="card flush">
+            <div class="card-head"><div><h2>Non-critical activities</h2><div class="sub">Sorted by Total Float (lowest first = near-critical)</div></div></div>
+            <div class="table-wrap" id="nonCritList" style="max-height:420px;overflow-y:auto"></div>
+          </div>
+        </div>
+
+        <div class="card flush mt">
+          <div class="card-head"><div><h2>Float analysis table</h2><div class="sub">Full CPM results in working-day indices and dates</div></div></div>
+          <div class="table-wrap" id="floatTable"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================== 4. PROGRESS -->
+      <section class="page" id="page-progress">
+        <div class="page-head">
+          <div>
+            <div class="kicker">4 · Schedule control</div>
+            <h1>Baseline &amp; Progress Control</h1>
+            <p id="progSub"></p>
+          </div>
+        </div>
+
+        <div class="grid g-4" id="progKpis"></div>
+
+        <div class="card mt">
+          <div class="card-head"><div><h2>Progress S-curve</h2><div class="sub">Cumulative budget-weighted progress: baseline plan (PV), actual (EV) to data date, forecast from the updated schedule</div></div>
+            <div class="legend" id="scurveLegend"></div></div>
+          <div class="chart-scroll" id="scurve"></div>
+        </div>
+
+        <div class="card mt">
+          <div class="card-head"><div><h2>Baseline vs current Gantt</h2><div class="sub">Thin grey bar = baseline · dark = actual · blue = remaining forecast · red = critical remaining work · dashed line = data date</div></div>
+            <div class="legend">
+              <span><i class="sw" style="background:var(--c-plan)"></i>Baseline</span>
+              <span><i class="sw" style="background:var(--c-actual)"></i>Actual</span>
+              <span><i class="sw" style="background:var(--c-current)"></i>Forecast (remaining)</span>
+              <span><i class="sw" style="background:var(--c-critical)"></i>Critical remaining</span>
+            </div></div>
+          <div class="chart-scroll tall" id="bvcGantt"></div>
+        </div>
+
+        <div class="grid g-2 mt">
+          <div class="card flush">
+            <div class="card-head"><div><h2>Milestone comparison</h2><div class="sub">Slippage in working days vs baseline (positive = late)</div></div></div>
+            <div class="table-wrap" id="msCompare"></div>
+          </div>
+          <div class="card" id="progSimCard">
+            <div class="card-head"><div><h2>Simulate a progress update</h2><div class="sub">Edit remaining duration of in-progress work, then re-schedule. All pages update.</div></div></div>
+            <div class="table-wrap" id="progSimTable"></div>
+            <div class="btn-row mt"><button class="btn primary" id="progRun" type="button">Schedule (F9)</button><button class="btn" id="progReset" type="button">Reset to status update</button></div>
+            <div id="progSimMsg" class="small mt"></div>
+          </div>
+        </div>
+
+        <div class="card flush mt">
+          <div class="card-head"><div><h2>Schedule status table</h2><div class="sub">Baseline dates · actual dates (A) · forecast dates (F) · remaining duration · finish variance</div></div></div>
+          <div class="table-wrap" id="statusTable"></div>
+        </div>
+
+        <div class="grid g-2 mt">
+          <div class="card">
+            <h2>Variance analysis – what happened</h2>
+            <div id="varianceNotes" class="mt"></div>
+          </div>
+          <div class="card">
+            <h2>How delays are analysed and corrective actions identified</h2>
+            <ol class="list mt">
+              <li><b>Status the schedule</b> at the data date: actual starts/finishes, remaining durations, then re-schedule (F9).</li>
+              <li><b>Compare to baseline</b>: finish variance per activity and milestone; identify where slippage originated (first late activity in the chain).</li>
+              <li><b>Trace driving logic</b>: check whether the late activity is on, or has now become, the critical path; check remaining total float of downstream work.</li>
+              <li><b>Quantify impact</b>: change in project finish date (calendar-day and working-day variance) and SPI trend.</li>
+              <li><b>Develop recovery options</b>: crash (more resources/shifts), fast-track (convert FS to SS where technically safe), re-sequence, or mitigate the risk source.</li>
+              <li><b>Agree and track actions</b> with owners and dates; reflect approved recovery in the current schedule – never silently in the baseline.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== 5. KPI -->
+      <section class="page" id="page-kpi">
+        <div class="page-head">
+          <div>
+            <div class="kicker">5 · Project controls dashboard</div>
+            <h1>KPI &amp; Project Reporting</h1>
+            <p id="kpiSub"></p>
+          </div>
+          <div class="btn-row no-print">
+            <button class="btn primary" id="btnPdf" type="button">⎙ KPI report → PDF</button>
+          </div>
+        </div>
+        <div class="print-only"><h2>WINDPLAN · WF-100 KPI report</h2><p class="small">Independent portfolio case study – simulated data.</p></div>
+
+        <div class="grid g-4" id="kpiTiles"></div>
+
+        <div class="callout warn mt">
+          <b>Reading SPI and SV correctly.</b> SPI = EV / PV and SV = EV − PV are <i>earned-value performance indicators</i> expressed in value (EUR k), weighted by budget. They show how much planned work has been accomplished, not how many days late the project is. Calendar-day schedule variance comes from the CPM schedule (forecast finish vs baseline finish) and depends on whether the late work sits on the critical path. Near completion SPI tends towards 1.0 even for late projects, so both measures are reported side by side.
+        </div>
+
+        <div class="grid g-2 mt">
+          <div class="card">
+            <div class="card-head"><div><h2>Monthly PV vs EV</h2><div class="sub">Value earned in each month (EUR k)</div></div><div class="legend" id="monthlyLegend"></div></div>
+            <div class="chart-scroll" id="monthlyChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>SPI trend</h2><div class="sub">Cumulative SPI at each month end up to the data date</div></div></div>
+            <div class="chart-scroll" id="spiChart"></div>
+          </div>
+        </div>
+
+        <div class="grid mt" style="grid-template-columns: minmax(0,1fr) minmax(0,1.25fr)">
+          <div class="card flush">
+            <div class="card-head"><div><h2>Weekly progress report</h2><div class="sub">Last 8 reporting weeks before the data date</div></div></div>
+            <div class="table-wrap" id="weeklyTable"></div>
+          </div>
+          <div class="card flush">
+            <div class="card-head"><div><h2>Monthly report</h2><div class="sub">Cumulative PV, EV, SV and SPI at month end</div></div></div>
+            <div class="table-wrap" id="monthlyTable"></div>
+          </div>
+        </div>
+
+        <div class="grid g-2 mt">
+          <div class="card">
+            <h2>Schedule health indicators</h2>
+            <div class="table-wrap mt" id="healthTable"></div>
+          </div>
+          <div class="card flush">
+            <div class="card-head"><div><h2>Milestone status</h2></div></div>
+            <div class="table-wrap" id="kpiMilestones"></div>
+          </div>
+        </div>
+
+        <div class="card mt" id="mgmtSummary"></div>
+      </section>
+
+      <!-- ====================================================== RISK -->
+      <section class="page" id="page-risk">
+        <div class="page-head">
+          <div>
+            <div class="kicker">Schedule risk management</div>
+            <h1>Schedule Risk Register</h1>
+            <p>Each risk is linked to the activity it would delay. Its schedule impact is compared with that activity's current Total Float (from the progressed schedule) to show whether the risk would move the project finish date.</p>
+          </div>
+          <div class="btn-row no-print"><button class="btn" data-export="risks" type="button">⇩ Risk register CSV</button></div>
+        </div>
+        <div class="card flush">
+          <div class="table-wrap" id="riskTable"></div>
+        </div>
+        <div class="grid g-2 mt">
+          <div class="card">
+            <div class="card-head"><div><h2>Probability × float exposure</h2><div class="sub">x = probability, y = schedule impact beyond available float (wd)</div></div></div>
+            <div class="chart-scroll" id="riskChart"></div>
+          </div>
+          <div class="card">
+            <h2>How risk mitigation connects with float and the critical path</h2>
+            <ul class="list mt">
+              <li><b>Float is the buffer a risk can consume.</b> A 10 wd delay on an activity with 25 wd Total Float does not move the finish date; the same delay on a critical activity (TF ≤ 0) moves it 1:1.</li>
+              <li><b>Exposure = max(0, impact − TF)</b>. This ranks risks by what they would do to the completion date, not just by probability.</li>
+              <li><b>Mitigation priority</b> goes to risks on critical and near-critical activities (TF &lt; 10 wd) – here the grid/energisation chain and commissioning.</li>
+              <li><b>Float is shared</b> along a path: if an upstream risk consumes it, downstream activities become critical. Re-run CPM after every update to see the real remaining float.</li>
+              <li><b>Mitigations that change logic</b> (e.g. parallel testing, extra crane) should be modelled as what-ifs before being adopted into the current schedule.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== P6 -->
+      <section class="page" id="page-p6">
+        <div class="page-head">
+          <div>
+            <div class="kicker">Primavera P6 alignment</div>
+            <h1>How this project maps to Primavera P6 Professional</h1>
+            <p>The site is structured the way a P6 project is organised, so the same data could be rebuilt in P6. It is a conceptual mapping: this website is not Primavera P6 and does not reproduce all of its functionality.</p>
+          </div>
+        </div>
+        <div class="grid g-2">
+          <div class="card flush">
+            <div class="card-head"><h2>Website feature ↔ P6 functionality</h2></div>
+            <div class="table-wrap" id="p6Map"></div>
+          </div>
+          <div class="card">
+            <h2>P6 structure of WF-100</h2>
+            <dl class="kv mt" id="p6Structure"></dl>
+          </div>
+        </div>
+        <div class="card flush mt">
+          <div class="card-head"><div><h2>Project data dictionary</h2><div class="sub">Fields, units and scheduling assumptions used throughout the site</div></div></div>
+          <div class="table-wrap" id="dataDict"></div>
+        </div>
+        <div class="card flush mt">
+          <div class="card-head"><div><h2>Project calendar – non-working days</h2><div class="sub" id="calSub"></div></div></div>
+          <div class="table-wrap" id="calTable"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================== ABOUT -->
+      <section class="page" id="page-about">
+        <div class="page-head">
+          <div>
+            <div class="kicker">About this portfolio</div>
+            <h1>Project Planning &amp; Controls – Technical Competencies</h1>
+            <p>WINDPLAN is an independently developed portfolio case study prepared to demonstrate the planning, scheduling, monitoring and project-controls skills relevant to a Regional Project Planner role in the wind energy industry. It contains no employer data, client names or real project results.</p>
+          </div>
+        </div>
+        <div class="grid g-2">
+          <div class="card">
+            <h2>Formal training</h2>
+            <p class="small muted">Completed coursework – certificate-of-completion level, not a vendor certification.</p>
+            <div class="grid mt" id="skillsTraining"></div>
+          </div>
+          <div class="card">
+            <h2>Independently practised in this case study</h2>
+            <p class="small muted">Applied and demonstrated on the simulated WF-100 project on this site.</p>
+            <div class="grid g-2 mt" id="skillsPractice"></div>
+          </div>
+        </div>
+        <div class="card mt">
+          <h2>What this case study demonstrates</h2>
+          <ul class="list mt">
+            <li>Building a logic-driven schedule from a WBS: 7 level-1 elements, level-2 work packages, activities with FS/SS/FF relationships and lags, on a project calendar with German public holidays and a winter shutdown.</li>
+            <li>Implementing CPM (forward/backward pass, Total and Free Float) and showing how the critical path shifts after a progress update.</li>
+            <li>Baseline management and progress control with actual dates, remaining durations, forecast dates and milestone slippage.</li>
+            <li>Earned-value schedule indicators (PV, EV, SV, SPI) and their limitations versus calendar-day variance.</li>
+            <li>Linking risk impact to float to prioritise mitigation, and communicating status to management in plain language.</li>
+          </ul>
+          <p class="small muted">Built with plain HTML, CSS and JavaScript – no external libraries. All calculations run in the browser from one dataset (<span class="mono">assets/js/data.js</span>).</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Presentation mode panel -->
+<div class="present" id="present" role="dialog" aria-label="Interview presentation mode">
+  <div class="ph"><b>INTERVIEW PRESENTATION MODE</b><span class="timer" id="presTimer">00:00</span></div>
+  <div class="pb" id="presBody"></div>
+  <div class="pf">
+    <div class="dots" id="presDots"></div>
+    <button class="btn sm" id="presPrev" type="button">← Back</button>
+    <button class="btn sm primary" id="presNext" type="button">Next →</button>
+    <button class="btn sm" id="presClose" type="button">✕</button>
+  </div>
+</div>
+<div class="tooltip" id="tooltip"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/scheduler.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
